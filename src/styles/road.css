@@ -986,8 +986,14 @@
   .road-viewport {
     position: relative;
     height: auto;
-    perspective: none;
     display: block;
+  }
+  .road-perspective-stage {
+    position: relative;
+    inset: auto;
+    display: block;
+    perspective: none;
+    transform-style: flat;
   }
   .hero-stage {
     position: relative;
@@ -997,6 +1003,9 @@
     width: 100%;
     height: auto;
     transform: none !important;
+  }
+  .road-surface {
+    flex-direction: column;
   }
   .road-zone {
     height: auto;
@@ -1031,8 +1040,14 @@
   .road-viewport {
     position: relative;
     height: auto;
-    perspective: none;
     display: block;
+  }
+  .road-perspective-stage {
+    position: relative;
+    inset: auto;
+    display: block;
+    perspective: none;
+    transform-style: flat;
   }
   .hero-stage {
     position: relative;
@@ -1042,6 +1057,9 @@
     width: 100%;
     height: auto;
     transform: none !important;
+  }
+  .road-surface {
+    flex-direction: column;
   }
   .road-zone {
     height: auto;
