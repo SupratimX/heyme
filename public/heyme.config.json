@@ -1,0 +1,15 @@
+{
+  "appName": "heyme",
+  "partnerNickname": "my favorite person",
+  "lastMetTimestamp": "2025-07-11T15:30:00+05:30",
+  "youtubePlaylistUrl": "",
+  "geminiApiKey": "",
+  "secretLetter": "My dearest,\n\nIf you tapped that counter five times, it means you found the quiet little corner I tucked inside this app just for you.\n\nEvery song in this deck reminds me of a version of us—late-night calls that turned into sunrise, the ridiculous jokes nobody else would ever get, and the way everything feels a little softer the second I hear your voice.\n\nKeep this open whenever the distance feels loud. Put your headphones on, press play on the disc that feels right, and remember: the numbers on that clock only count the time since I last held you, never how close you are.\n\nAlways yours.",
+  "moodCards": [
+    { "id": "miss", "label": "missing you", "promptHint": "warm, reassuring, counting days until we meet" },
+    { "id": "sleep", "label": "can't sleep", "promptHint": "soft, calming, late-night lullaby tone" },
+    { "id": "stress", "label": "overwhelmed", "promptHint": "grounding, gentle reminder to breathe" },
+    { "id": "smile", "label": "need a smile", "promptHint": "playful, affectionate, lighthearted" },
+    { "id": "proud", "label": "need a boost", "promptHint": "hyping her up, reminding her how capable she is" }
+  ]
+}

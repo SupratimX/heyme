@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#D40D1E" />
+  <g opacity="0.22">
+    <rect x="-40" y="60" width="220" height="220" rx="28" fill="#C20A19" transform="rotate(-14 70 170)" />
+    <rect x="290" y="210" width="240" height="240" rx="28" fill="#C20A19" transform="rotate(12 410 330)" />
+  </g>
+  <path d="M0 390 Q256 320 512 390 L512 512 L0 512 Z" fill="#F8F1E1" />
+  <text
+    x="256"
+    y="312"
+    text-anchor="middle"
+    fill="#F8F1E1"
+    font-family="Impact, 'Arial Narrow', sans-serif"
+    font-size="148"
+    font-weight="900"
+    letter-spacing="-4"
+  >heyme</text>
+  <circle cx="386" cy="182" r="18" fill="#F8F1E1" />
+  <circle cx="386" cy="182" r="7" fill="#D40D1E" />
+  <rect x="196" y="422" width="120" height="44" rx="22" fill="#D40D1E" />
+  <circle cx="256" cy="444" r="6" fill="#F8F1E1" />
+</svg>

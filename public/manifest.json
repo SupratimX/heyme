@@ -1,0 +1,18 @@
+{
+  "name": "heyme",
+  "short_name": "heyme",
+  "description": "A private romantic music companion & interactive 3D jewel-case keepsake.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#D40D1E",
+  "theme_color": "#D40D1E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
