@@ -49,6 +49,9 @@ export function ScrollRoad({
   const titleRefs = useRef([]);
   const cardRefs = useRef([]);
   const listRowRefs = useRef([]);
+  const lastInRoadRef = useRef(false);
+  const lastHeroGoneRef = useRef(false);
+  const lastZoneIdxRef = useRef(0);
 
   const [inRoad, setInRoad] = useState(false);
   const [heroGone, setHeroGone] = useState(false);
@@ -85,8 +88,9 @@ export function ScrollRoad({
     if (reduced || narrow) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true
+      lerp: 0.065,
+      smoothWheel: true,
+      wheelMultiplier: 0.9
     });
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
@@ -100,7 +104,7 @@ export function ScrollRoad({
         trigger: trackRef.current,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 0.35,
+        scrub: true,
         onUpdate: (self) => {
           const p = self.progress;
           // Phase A: 0 -> 0.09 = Hero-to-road tilt transition
@@ -108,8 +112,17 @@ export function ScrollRoad({
           const roadT = Math.max(0, (p - 0.09) / 0.91);
           const dist = roadT * (ROAD_LENGTH - 1500);
 
-          setInRoad(p > 0.06 && self.isActive);
-          setHeroGone(heroT >= 0.95);
+          const nextInRoad = p > 0.06 && self.isActive;
+          if (nextInRoad !== lastInRoadRef.current) {
+            lastInRoadRef.current = nextInRoad;
+            setInRoad(nextInRoad);
+          }
+
+          const nextHeroGone = heroT >= 0.95;
+          if (nextHeroGone !== lastHeroGoneRef.current) {
+            lastHeroGoneRef.current = nextHeroGone;
+            setHeroGone(nextHeroGone);
+          }
 
           // Tilt hero back from 0deg -> 68deg inside the perspective stage
           const tilt = heroT * 68;
@@ -129,9 +142,12 @@ export function ScrollRoad({
             heroBottomRef.current.style.transform = `translate3d(0, ${(heroT * 280).toFixed(1)}px, 0)`;
           }
 
-          // Active zone tracking
+          // Active zone tracking (only trigger React state when zone changes)
           const zIdx = Math.min(ZONES.length - 1, Math.max(0, Math.floor((dist + 500) / 3000)));
-          setActiveZoneIdx(zIdx);
+          if (zIdx !== lastZoneIdxRef.current) {
+            lastZoneIdxRef.current = zIdx;
+            setActiveZoneIdx(zIdx);
+          }
 
           // Scrub 3D title rise & card stand-up per zone (never set opacity < 1 on preserve-3d!)
           ZONES.forEach((zone, idx) => {
@@ -152,18 +168,29 @@ export function ScrollRoad({
             }
           });
 
-          // Scrub flat feature list rows from blurred & faint to crisp
+          // Scrub flat feature list rows only when near the active zone
           listRowRefs.current.forEach((row) => {
             if (!row) return;
             const rowDist = Number(row.dataset.dist || 0);
             const delta = Math.abs(dist + 2100 - rowDist);
+            if (delta > 1100) return;
             const sharp = Math.max(0, 1 - delta / 650);
             row.style.opacity = `${(0.28 + sharp * 0.72).toFixed(2)}`;
             row.style.filter = `blur(${((1 - sharp) * 3.2).toFixed(1)}px)`;
           });
         },
-        onLeave: () => setInRoad(false),
-        onLeaveBack: () => setInRoad(false)
+        onLeave: () => {
+          if (lastInRoadRef.current) {
+            lastInRoadRef.current = false;
+            setInRoad(false);
+          }
+        },
+        onLeaveBack: () => {
+          if (lastInRoadRef.current) {
+            lastInRoadRef.current = false;
+            setInRoad(false);
+          }
+        }
       });
     }, trackRef);
 

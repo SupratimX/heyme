@@ -40,8 +40,9 @@ body {
   color: var(--white);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
   overflow-x: clip;
-  scroll-behavior: smooth;
 }
 
 button,
@@ -1037,8 +1038,8 @@ textarea:focus-visible {
   height: 268px;
   transform-style: preserve-3d;
   transition:
-    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.42s ease;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
   will-change: transform, opacity;
 }
 
@@ -2015,6 +2016,10 @@ dialog.heyme-dialog.letter-dialog {
 }
 
 @media (max-width: 720px) {
+  .library-section {
+    height: 235vh;
+  }
+
   .nav-links,
   .hero-footer-pill,
   .callout-pointer,
