@@ -5,6 +5,7 @@ import { CornerDock } from './components/CornerDock';
 import { GeminiNoteModal } from './components/GeminiNoteModal';
 import { MusicLibrary } from './components/MusicLibrary';
 import { OpeningGreeting } from './components/OpeningGreeting';
+import { RoseBloomModal } from './components/RoseBloomModal';
 import { ScrollRoad } from './components/ScrollRoad';
 import { useAudioPlayer } from './hooks/useAudioPlayer';
 import { loadConfig } from './utils/storage';
@@ -13,6 +14,7 @@ export function App() {
   const [config] = useState(() => loadConfig());
   const [showGreeting, setShowGreeting] = useState(true);
   const [activeZoneForNote, setActiveZoneForNote] = useState(null);
+  const [giftOpen, setGiftOpen] = useState(false);
   const [libraryScrollProgress, setLibraryScrollProgress] = useState(0);
 
   const libraryRef = useRef(null);
@@ -80,6 +82,7 @@ export function App() {
           player.playAt(idx);
           scrollToId('library');
         }}
+        onOpenGift={() => setGiftOpen(true)}
       />
 
       {/* End-of-Scroll Editorial Statement with Drifting Disc */}
@@ -131,6 +134,13 @@ export function App() {
           player.playAt(idx);
           scrollToId('library');
         }}
+      />
+      <RoseBloomModal
+        open={giftOpen}
+        onClose={() => setGiftOpen(false)}
+        activeTrack={activeTrack}
+        isPlaying={player.isPlaying}
+        onTogglePlay={player.togglePlay}
       />
     </main>
   );

@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Play, Sparkles, Send } from 'lucide-react';
+import { Gift, Play, Send, Sparkles } from 'lucide-react';
 import { generateMoodNote } from '../utils/gemini';
 import { getTimeGreeting } from '../utils/timeGreeting';
 
-export function AskAnythingSection({ config, tracks, activeTrack, onPlayTrack }) {
+export function AskAnythingSection({ config, tracks, activeTrack, onPlayTrack, onOpenGift }) {
   const [thought, setThought] = useState('');
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
@@ -80,6 +80,24 @@ export function AskAnythingSection({ config, tracks, activeTrack, onPlayTrack })
             )}
           </article>
         )}
+
+        {/* Themed Gift Box trigger leading into the dreamy rose bloom */}
+        <div className="gift-row">
+          <button
+            type="button"
+            className="gift-box-btn"
+            onClick={onOpenGift}
+            aria-label="Open your gift"
+          >
+            <span className="gift-icon-wrap" aria-hidden="true">
+              <Gift size={24} />
+            </span>
+            <span className="gift-copy">
+              <strong>open your gift</strong>
+              <small>tap for a little surprise</small>
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );

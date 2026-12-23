@@ -82,10 +82,11 @@ textarea:focus-visible {
   text-align: center;
   cursor: pointer;
   opacity: 1;
-  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s;
+  will-change: opacity;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
 }
 
-.greeting-overlay.is-blending {
+.greeting-overlay.is-fading {
   opacity: 0;
 }
 
@@ -111,7 +112,8 @@ textarea:focus-visible {
   text-transform: uppercase;
   opacity: 0.82;
   margin-bottom: 0.75rem;
-  transition: opacity 0.45s ease, transform 0.55s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .greeting-title {
@@ -122,7 +124,8 @@ textarea:focus-visible {
   line-height: 1.2;
   letter-spacing: -0.02em;
   text-transform: lowercase;
-  transition: opacity 0.45s ease, transform 0.55s ease;
+  will-change: transform, opacity;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .greeting-wordmark-wrap {
@@ -130,6 +133,7 @@ textarea:focus-visible {
   display: inline-block;
   margin-top: 1.25rem;
   line-height: 0.78;
+  will-change: transform, opacity;
 }
 
 .greeting-wordmark {
@@ -153,19 +157,27 @@ textarea:focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .greeting-bucket,
+  .greeting-title {
+    animation: greetingCopyIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .greeting-wordmark-wrap {
-    animation: heymeMaterialize 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    animation: heymeMaterialize 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
   }
 
   .greeting-overlay.is-blending .greeting-bucket,
-  .greeting-overlay.is-blending .greeting-title {
+  .greeting-overlay.is-blending .greeting-title,
+  .greeting-overlay.is-fading .greeting-bucket,
+  .greeting-overlay.is-fading .greeting-title {
     opacity: 0;
-    transform: translateY(-18px);
+    transform: translate3d(0, -14px, 0);
   }
 
-  .greeting-overlay.is-blending .greeting-wordmark-wrap {
-    transform: translateY(15vh) scale(1.03);
+  .greeting-overlay.is-blending .greeting-wordmark-wrap,
+  .greeting-overlay.is-fading .greeting-wordmark-wrap {
+    transform: translate3d(0, 12vh, 0) scale(1.02);
   }
 }
 
@@ -179,16 +191,25 @@ textarea:focus-visible {
   opacity: 0.6;
 }
 
-@keyframes heymeMaterialize {
+@keyframes greetingCopyIn {
   0% {
     opacity: 0;
-    transform: scale(0.76) translateY(20px);
-    filter: blur(22px);
+    transform: translate3d(0, 12px, 0);
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heymeMaterialize {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -1597,6 +1618,272 @@ textarea:focus-visible {
   font-weight: 700;
   text-transform: lowercase;
   box-shadow: 0 2px 0 #1c1412;
+}
+
+/* Themed Gift Box inside Ask Anything */
+.gift-row {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1.5px dashed rgba(28, 20, 18, 0.2);
+  display: flex;
+  justify-content: center;
+}
+
+.gift-box-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 22px 12px 12px;
+  border-radius: 22px;
+  background: #c70230;
+  color: #fbf2e1;
+  border: 2.5px solid #1c1412;
+  box-shadow: 0 5px 0 #1c1412, 0 16px 32px rgba(199, 2, 48, 0.28);
+  text-align: left;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gift-box-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #1c1412, 0 20px 38px rgba(199, 2, 48, 0.34);
+}
+
+.gift-box-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #1c1412;
+}
+
+.gift-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fbf2e1;
+  color: #c70230;
+  border: 2px solid #1c1412;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.gift-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.gift-copy strong {
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: lowercase;
+}
+
+.gift-copy small {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+  text-transform: lowercase;
+  margin-top: 2px;
+}
+
+/* ===========================
+   DREAMY ROSE BLOOM OVERLAY (NO BOTANICAL LOVE FRAME)
+   =========================== */
+.dreamy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: #050304;
+  color: #fbf2e1;
+  overflow: hidden;
+}
+
+.dreamy-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dreamy-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.dreamy-controls {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dreamy-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  background: #fbf2e1;
+  color: #1c1412;
+  border: 2px solid #1c1412;
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: lowercase;
+  box-shadow: 0 3px 0 #1c1412;
+}
+
+.dreamy-pill-btn.is-primary {
+  background: #c70230;
+  color: #fbf2e1;
+}
+
+.dreamy-spot {
+  position: absolute;
+  left: 24px;
+  bottom: 34px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  max-width: min(420px, calc(100% - 48px));
+}
+
+.dreamy-spot-lang {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: rgba(251, 242, 225, 0.72);
+}
+
+.dreamy-spot-phrase {
+  font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+  font-weight: 500;
+  color: #ffe3ec;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.75);
+}
+
+.dreamy-music-pill {
+  position: absolute;
+  left: 20px;
+  bottom: 24px;
+  z-index: 22;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 9999px;
+  background: rgba(14, 10, 14, 0.62);
+  border: 1px solid rgba(251, 242, 225, 0.24);
+  backdrop-filter: blur(10px);
+  color: #fbf2e1;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.dreamy-music-pill:hover {
+  background: rgba(24, 14, 22, 0.82);
+  border-color: rgba(251, 242, 225, 0.45);
+}
+
+.dreamy-music-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c70230;
+  color: #fbf2e1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dreamy-music-title {
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dreamy-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 20;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: rgba(251, 242, 225, 0.62);
+  pointer-events: none;
+}
+
+.dreamy-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(251, 242, 225, 0.12);
+  z-index: 25;
+}
+
+.dreamy-progress-fill {
+  height: 100%;
+  background: #c70230;
+  transition: width 0.1s linear;
+}
+
+/* Themed "getting into the dreamy world..." transition curtain */
+.dreamy-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: radial-gradient(circle at 50% 45%, #d60838 0%, #c70230 64%, #8f0021 100%);
+  color: #fbf2e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+}
+
+.dreamy-intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.dreamy-intro-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: lowercase;
+  opacity: 0.82;
+  margin-bottom: 12px;
+}
+
+.dreamy-intro-title {
+  margin: 0;
+  font-family: 'Sofia Sans Extra Condensed', 'Anton', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  text-transform: lowercase;
+  color: #fbf2e1;
 }
 
 /* ===========================

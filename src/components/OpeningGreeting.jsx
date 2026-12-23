@@ -3,23 +3,21 @@ import { getTimeGreeting } from '../utils/timeGreeting';
 
 export function OpeningGreeting({ visible, onDone }) {
   const greeting = useMemo(() => getTimeGreeting(), []);
-  const [phase, setPhase] = useState('appear'); // 'appear' | 'blend'
+  const [phase, setPhase] = useState('appear'); // 'appear' | 'blend' | 'fade'
 
   useEffect(() => {
     if (!visible) {
       setPhase('appear');
       return;
     }
-    const blendTimer = setTimeout(() => {
-      setPhase('blend');
-    }, 1450);
 
-    const doneTimer = setTimeout(() => {
-      onDone();
-    }, 2350);
+    const blendTimer = setTimeout(() => setPhase('blend'), 1350);
+    const fadeTimer = setTimeout(() => setPhase('fade'), 1800);
+    const doneTimer = setTimeout(() => onDone(), 2450);
 
     return () => {
       clearTimeout(blendTimer);
+      clearTimeout(fadeTimer);
       clearTimeout(doneTimer);
     };
   }, [visible, onDone]);
@@ -28,7 +26,7 @@ export function OpeningGreeting({ visible, onDone }) {
     <div
       className={`greeting-overlay ${!visible ? 'is-leaving' : ''} ${
         phase === 'blend' ? 'is-blending' : ''
-      }`}
+      } ${phase === 'fade' ? 'is-fading' : ''}`}
       onClick={onDone}
       role="status"
       aria-live="polite"
@@ -37,7 +35,7 @@ export function OpeningGreeting({ visible, onDone }) {
         <div className="greeting-bucket">{greeting.label} · for you</div>
         <p className="greeting-title">{greeting.message}</p>
 
-        {/* Giant heyme wordmark that appears from nowhere and blends down into the hero */}
+        {/* Giant heyme wordmark that materializes and glides into the hero */}
         <div className="greeting-wordmark-wrap" aria-hidden="true">
           <span className="greeting-wordmark">heyme</span>
           <svg
