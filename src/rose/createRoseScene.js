@@ -216,8 +216,9 @@ export async function createRoseScene(canvas, container, callbacks = {}) {
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 0.35;
-  controls.maxDistance = 16;
+  // Safe minDistance prevents extreme petal overdraw & WebGL context loss when zooming close
+  controls.minDistance = 1.15;
+  controls.maxDistance = 15;
   controls.enabled = false;
 
   const desiredPos = new THREE.Vector3();
@@ -446,7 +447,6 @@ export async function createRoseScene(canvas, container, callbacks = {}) {
     composer.renderTarget2?.dispose();
     composer.dispose();
     renderer.dispose();
-    renderer.forceContextLoss?.();
   };
 
   return { replay, skip: enterExplore, dispose };

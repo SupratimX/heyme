@@ -21,7 +21,14 @@ export function useAudioPlayer() {
     audio.preload = 'metadata';
     audioRef.current = audio;
 
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0);
+    let lastSec = -1;
+    const onTimeUpdate = () => {
+      const sec = Math.floor(audio.currentTime || 0);
+      if (sec !== lastSec) {
+        lastSec = sec;
+        setCurrentTime(sec);
+      }
+    };
     const onLoadedMetadata = () => setDuration(audio.duration || 0);
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);

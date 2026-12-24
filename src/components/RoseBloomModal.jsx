@@ -1,17 +1,19 @@
 // made by supratim gogoi
 import { useEffect, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, SkipForward, X } from 'lucide-react';
-import { createRoseScene } from '../rose/createRoseScene';
 
 export function RoseBloomModal({ open, onClose, activeTrack, isPlaying, onTogglePlay }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const sceneApiRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   const [introDone, setIntroDone] = useState(false);
   const [spot, setSpot] = useState(null);
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState('bud');
+  const [contextError, setContextError] = useState(false);
 
   useEffect(() => {
     if (!open) {
@@ -19,6 +21,7 @@ export function RoseBloomModal({ open, onClose, activeTrack, isPlaying, onToggle
       setSpot(null);
       setProgress(0);
       setPhase('bud');
+      setContextError(false);
       return;
     }
 
@@ -31,28 +34,45 @@ export function RoseBloomModal({ open, onClose, activeTrack, isPlaying, onToggle
     }, 2400);
 
     let cancelled = false;
-    if (canvasRef.current && containerRef.current) {
-      createRoseScene(canvasRef.current, containerRef.current, {
-        onSpot: (s) => {
-          if (!cancelled) setSpot(s);
-        },
-        onProgress: (p) => {
-          if (!cancelled) setProgress(p);
-        },
-        onPhase: (ph) => {
-          if (!cancelled) setPhase(ph);
-        }
-      }).then((api) => {
-        if (cancelled) {
-          api.dispose();
-        } else {
-          sceneApiRef.current = api;
-        }
-      });
+    const canvas = canvasRef.current;
+
+    const handleContextLost = (e) => {
+      e.preventDefault();
+      if (!cancelled) setContextError(true);
+    };
+
+    if (canvas && containerRef.current) {
+      canvas.addEventListener('webglcontextlost', handleContextLost, false);
+      import('../rose/createRoseScene')
+        .then(({ createRoseScene }) => {
+          if (cancelled) return null;
+          return createRoseScene(canvas, containerRef.current, {
+            onSpot: (s) => {
+              if (!cancelled) setSpot(s);
+            },
+            onProgress: (p) => {
+              if (!cancelled) setProgress(p);
+            },
+            onPhase: (ph) => {
+              if (!cancelled) setPhase(ph);
+            }
+          });
+        })
+        .then((api) => {
+          if (!api) return;
+          if (cancelled) {
+            api.dispose();
+          } else {
+            sceneApiRef.current = api;
+          }
+        })
+        .catch(() => {
+          if (!cancelled) setContextError(true);
+        });
     }
 
     const onKey = (e) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current?.();
     };
     window.addEventListener('keydown', onKey);
 
@@ -60,11 +80,12 @@ export function RoseBloomModal({ open, onClose, activeTrack, isPlaying, onToggle
       cancelled = true;
       clearTimeout(introTimer);
       window.removeEventListener('keydown', onKey);
+      canvas?.removeEventListener('webglcontextlost', handleContextLost, false);
       document.body.style.overflow = prevOverflow;
       sceneApiRef.current?.dispose();
       sceneApiRef.current = null;
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -73,6 +94,35 @@ export function RoseBloomModal({ open, onClose, activeTrack, isPlaying, onToggle
       {/* Pure, frameless 3D rose bloom canvas (no Botanical Love header/frame) */}
       <div className="dreamy-canvas-wrap" ref={containerRef}>
         <canvas ref={canvasRef} className="dreamy-canvas" />
+
+        {contextError && (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              zIndex: 15,
+              display: 'grid',
+              placeItems: 'center',
+              background: 'radial-gradient(circle at 50% 45%, #3a0818 0%, #050304 70%)',
+              color: '#fbf2e1',
+              textAlign: 'center',
+              padding: '24px'
+            }}
+          >
+            <div>
+              <p style={{ margin: '0 0 14px', fontSize: '1rem', opacity: 0.9 }}>
+                your device paused the 3d flower to save memory.
+              </p>
+              <button
+                type="button"
+                className="dreamy-pill-btn is-primary"
+                onClick={() => onCloseRef.current?.()}
+              >
+                back to heyme
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Minimal heyme-themed controls */}
         <div className="dreamy-controls">

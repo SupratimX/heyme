@@ -28,7 +28,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith('/music/')) return;
+  if (url.pathname.startsWith('/music/') || url.pathname.startsWith('/book/')) return;
 
   event.respondWith(
     caches.match(request).then((cached) => {

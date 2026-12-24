@@ -1627,6 +1627,8 @@ textarea:focus-visible {
   border-top: 1.5px dashed rgba(28, 20, 18, 0.2);
   display: flex;
   justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .gift-box-btn {
@@ -1884,6 +1886,31 @@ textarea:focus-visible {
   letter-spacing: -0.015em;
   text-transform: lowercase;
   color: #fbf2e1;
+}
+
+/* ===========================
+   DREAMY DUSK MEADOW SECTION
+   =========================== */
+.meadow-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #0a1026;
+}
+
+.meadow-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+.meadow-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #2f52d8 0%, #8f8ad8 48%, #ffc9ae 72%, #2e3a14 100%);
 }
 
 /* ===========================

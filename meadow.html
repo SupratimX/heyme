@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- made by supratim gogoi -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1636" />
+    <meta name="description" content="Reelkeep — dreamy dusk meadow with a glowing retro TV and cursor-combed grass." />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Reelkeep — Old tapes fade.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="reelkeep-root">
+      <canvas id="meadow-gl"></canvas>
+      <div id="meadow-fallback" hidden></div>
+
+      <!-- Viewfinder UI overlay (pointer-events: none so combing works under text) -->
+      <div class="rk-overlay" id="rk-overlay" aria-label="Reelkeep">
+        <a href="/" class="rk-back-home">← heyme</a>
+        <div class="rk-frame" aria-hidden="true">
+          <span class="rk-corner tl"></span>
+          <span class="rk-corner tr"></span>
+          <span class="rk-corner bl"></span>
+          <span class="rk-corner br"></span>
+        </div>
+
+        <header class="rk-header">
+          <h1 class="rk-reveal rk-headline">Old tapes fade.</h1>
+          <p class="rk-reveal rk-subline">Save them while you still can.</p>
+        </header>
+
+        <footer class="rk-footer">
+          <button type="button" class="rk-reveal rk-cta" id="rk-cta">
+            <span>See your first tape</span>
+            <span class="rk-wave-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+                <path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" />
+              </svg>
+            </span>
+          </button>
+        </footer>
+      </div>
+
+      <!-- Full-screen dark blue intro curtain -->
+      <div class="rk-loader" id="rk-loader" aria-live="polite">
+        <div class="rk-loader-inner">
+          <span class="rk-loader-label">REELKEEP</span>
+          <span class="rk-loader-count" id="rk-count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/meadow/main.js"></script>
+  </body>
+</html>

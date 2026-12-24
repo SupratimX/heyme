@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -23,11 +23,16 @@ export function MusicLibrary({
 }) {
   const [viewMode, setViewMode] = useState('wave'); // 'wave' | 'shelf'
   const [scrollProgress, setScrollProgress] = useState(0);
+  const activeIndexRef = useRef(activeIndex);
+  activeIndexRef.current = activeIndex;
+  const viewModeRef = useRef(viewMode);
+  viewModeRef.current = viewMode;
+  const lastRawRef = useRef(-1);
 
   useEffect(() => {
     let rafId = null;
 
-    const update = () => {
+    const update = (fromScrollEvent = false) => {
       rafId = null;
       const el = sectionRef.current;
       if (!el) return;
@@ -37,26 +42,37 @@ export function MusicLibrary({
       setScrollProgress(raw);
       onScrollProgressChange?.(raw);
 
-      if (tracks.length > 1 && raw <= 0.85 && viewMode === 'wave') {
+      // Only map scroll position -> focused disc when the user is actively scrolling INSIDE #library
+      const scrolledSignificantly = Math.abs(raw - lastRawRef.current) > 0.002;
+      lastRawRef.current = raw;
+      if (
+        fromScrollEvent &&
+        scrolledSignificantly &&
+        rect.top <= 40 &&
+        rect.bottom >= window.innerHeight - 40 &&
+        tracks.length > 1 &&
+        raw <= 0.85 &&
+        viewModeRef.current === 'wave'
+      ) {
         const normalized = Math.min(1, raw / 0.82);
         const targetIndex = Math.round(normalized * (tracks.length - 1));
-        if (targetIndex !== activeIndex) {
+        if (targetIndex !== activeIndexRef.current) {
           onSelectTrack(targetIndex, { play: false });
         }
       }
     };
 
     const onScroll = () => {
-      if (rafId == null) rafId = requestAnimationFrame(update);
+      if (rafId == null) rafId = requestAnimationFrame(() => update(true));
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    update();
+    update(false);
     return () => {
       window.removeEventListener('scroll', onScroll);
       if (rafId != null) cancelAnimationFrame(rafId);
     };
-  }, [sectionRef, tracks.length, activeIndex, viewMode, onSelectTrack, onScrollProgressChange]);
+  }, [sectionRef, tracks.length, onSelectTrack, onScrollProgressChange]);
 
   const activeTrack = tracks[activeIndex] || tracks[0];
   const isDockPhase = scrollProgress > 0.84;

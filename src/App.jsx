@@ -20,9 +20,17 @@ export function App() {
   const libraryRef = useRef(null);
   const player = useAudioPlayer();
 
-  const scrollToId = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  const handleCloseGift = useCallback(() => setGiftOpen(false), []);
+
+  const scrollToId = useCallback((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (window.__heymeLenis) {
+      window.__heymeLenis.scrollTo(el, { duration: 1.1 });
+    } else {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   const handleSelectTrack = useCallback(
     (index, { play = true } = {}) => {
@@ -104,7 +112,16 @@ export function App() {
         <div className="giant-footer-meta">
           <span>heyme™ · made by supratim gogoi</span>
           <span>{player.tracks.length} pressings · made for you</span>
-          <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.__heymeLenis) {
+                window.__heymeLenis.scrollTo(0, { duration: 1.2 });
+              } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+          >
             scroll up to return ↑
           </button>
         </div>
@@ -137,7 +154,7 @@ export function App() {
       />
       <RoseBloomModal
         open={giftOpen}
-        onClose={() => setGiftOpen(false)}
+        onClose={handleCloseGift}
         activeTrack={activeTrack}
         isPlaying={player.isPlaying}
         onTogglePlay={player.togglePlay}

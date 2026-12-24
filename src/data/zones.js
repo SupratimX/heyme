@@ -42,7 +42,7 @@ export const ZONES = [
     features: [
       '01  calming late-night notes written for you',
       '02  soft acoustic cuts queued automatically',
-      '03  starfield greeting after 10pm local time',
+      '03  themed greeting tailored to the hour',
       '04  corner mini-disc player keeps spinning gently'
     ]
   },

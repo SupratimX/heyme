@@ -97,6 +97,20 @@ export function AskAnythingSection({ config, tracks, activeTrack, onPlayTrack, o
               <small>tap for a little surprise</small>
             </span>
           </button>
+
+          <a
+            href="/meadow.html"
+            className="gift-box-btn"
+            style={{ background: '#1636b8', textDecoration: 'none' }}
+          >
+            <span className="gift-icon-wrap" style={{ color: '#1636b8' }} aria-hidden="true">
+              <Sparkles size={22} />
+            </span>
+            <span className="gift-copy">
+              <strong>visit the meadow</strong>
+              <small>old tapes &amp; quiet dusk</small>
+            </span>
+          </a>
         </div>
       </div>
     </section>

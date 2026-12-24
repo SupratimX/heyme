@@ -93,6 +93,7 @@ export function ScrollRoad({
       wheelMultiplier: 0.9
     });
     lenisRef.current = lenis;
+    window.__heymeLenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
 
     const raf = (time) => lenis.raf(time * 1000);
@@ -195,6 +196,8 @@ export function ScrollRoad({
     }, trackRef);
 
     return () => {
+      window.__heymeLenis = null;
+      lenisRef.current = null;
       ctx.revert();
       gsap.ticker.remove(raf);
       lenis.destroy();
@@ -239,6 +242,9 @@ export function ScrollRoad({
             <button type="button" className="nav-ghost-btn" onClick={onOpenAsk}>
               ask me
             </button>
+            <a href="/meadow.html" className="nav-ghost-btn" style={{ textDecoration: 'none' }}>
+              tv
+            </a>
           </div>
           <button
             type="button"
@@ -477,7 +483,7 @@ export function ScrollRoad({
       <div className="road-footer-pill">
         <button type="button" onClick={onOpenLibrary}>3d discs</button>
         <button type="button" onClick={onOpenAsk}>ask me</button>
-        <span>made for you</span>
+        <a href="/meadow.html" style={{ color: 'inherit', textDecoration: 'none' }}>meadow</a>
       </div>
     </section>
   );
